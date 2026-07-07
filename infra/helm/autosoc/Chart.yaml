@@ -1,0 +1,13 @@
+apiVersion: v2
+name: autosoc
+description: Agentic AI Kubernetes incident-response agent
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - security
+  - kubernetes
+  - incident-response
+  - ebpf
+maintainers:
+  - name: Wejden Haj Mefteh

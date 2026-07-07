@@ -1,0 +1,13 @@
+{
+  "id": "wazuh-2024-007",
+  "source": "wazuh",
+  "timestamp": "2024-01-15T12:05:00Z",
+  "agent": {"id": "001", "name": "k8s-worker-02", "ip": "10.0.1.15"},
+  "rule": {"id": "2902", "level": 3, "description": "New package installation detected", "groups": ["package_management"]},
+  "data": {
+    "package_name": "curl",
+    "package_version": "8.1.2",
+    "installer": "apt-get",
+    "context": "Scheduled maintenance window — known-good package update via CI pipeline"
+  }
+}

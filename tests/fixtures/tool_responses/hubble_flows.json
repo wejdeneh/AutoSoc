@@ -1,0 +1,20 @@
+{
+  "flows": [
+    {
+      "source": {"namespace": "production", "pod_name": "api-server-6f9b-zxq8p"},
+      "destination": {"namespace": "database", "pod_name": "postgres-primary-0", "port": 5432},
+      "verdict": "FORWARDED",
+      "type": "L4",
+      "bytes": 12480
+    },
+    {
+      "source": {"namespace": "frontend", "pod_name": "frontend-7d4b8c-xkp2q"},
+      "destination": {"namespace": "database", "pod_name": "postgres-primary-0", "port": 5432},
+      "verdict": "DROPPED",
+      "type": "L4",
+      "policy_match": "ingress-deny-from-frontend",
+      "bytes": 84320
+    }
+  ],
+  "total": 2
+}

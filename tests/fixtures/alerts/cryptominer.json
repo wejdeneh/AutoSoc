@@ -1,0 +1,14 @@
+{
+  "id": "wazuh-2024-002",
+  "source": "wazuh",
+  "timestamp": "2024-01-15T10:25:12Z",
+  "agent": {"id": "001", "name": "k8s-worker-02", "ip": "10.0.1.15"},
+  "rule": {"id": "87202", "level": 15, "description": "Cryptominer process detected", "groups": ["malware", "cryptominer"]},
+  "data": {
+    "process_name": "xmrig",
+    "process_pid": "4521",
+    "command_line": "xmrig --pool stratum+tcp://pool.minexmr.com:4444 --user wallet123",
+    "parent_process": "container-runtime-shim",
+    "container_id": "a3f9d82b1c44"
+  }
+}

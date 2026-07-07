@@ -1,0 +1,17 @@
+{
+  "id": "hubble-2024-005",
+  "source": "hubble",
+  "timestamp": "2024-01-15T11:30:00Z",
+  "flow": {
+    "source": {"namespace": "staging", "pod_name": "debug-pod-xk9p2"},
+    "verdict": "DROPPED",
+    "type": "L4"
+  },
+  "anomaly": {
+    "type": "port_scan",
+    "syn_packets_per_second": 2840,
+    "unique_destination_ports": 1024,
+    "baseline_syn_per_second": 3,
+    "description": "SYN flood / port scan from debug pod targeting cluster-internal services"
+  }
+}

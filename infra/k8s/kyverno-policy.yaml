@@ -1,0 +1,103 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: autosoc-pod-security
+  annotations:
+    policies.kyverno.io/title: AutoSOC Pod Security
+    policies.kyverno.io/category: Pod Security
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >
+      Enforces security hardening requirements for the autosoc ServiceAccount.
+      Requires non-root execution, denies privilege escalation, requires
+      read-only root filesystem, and drops all Linux capabilities.
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    # ------------------------------------------------------------------ #
+    # Rule 1: Require runAsNonRoot
+    # ------------------------------------------------------------------ #
+    - name: require-run-as-non-root
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+            subjects:
+              - kind: ServiceAccount
+                name: autosoc
+                namespace: autosoc
+      validate:
+        message: "AutoSOC pods must run as a non-root user (runAsNonRoot: true)."
+        pattern:
+          spec:
+            securityContext:
+              runAsNonRoot: true
+            containers:
+              - securityContext:
+                  runAsNonRoot: true
+
+    # ------------------------------------------------------------------ #
+    # Rule 2: Deny privilege escalation
+    # ------------------------------------------------------------------ #
+    - name: deny-privilege-escalation
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+            subjects:
+              - kind: ServiceAccount
+                name: autosoc
+                namespace: autosoc
+      validate:
+        message: "AutoSOC containers must set allowPrivilegeEscalation: false."
+        pattern:
+          spec:
+            containers:
+              - securityContext:
+                  allowPrivilegeEscalation: false
+
+    # ------------------------------------------------------------------ #
+    # Rule 3: Require read-only root filesystem
+    # ------------------------------------------------------------------ #
+    - name: require-read-only-root-filesystem
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+            subjects:
+              - kind: ServiceAccount
+                name: autosoc
+                namespace: autosoc
+      validate:
+        message: "AutoSOC containers must use a read-only root filesystem."
+        pattern:
+          spec:
+            containers:
+              - securityContext:
+                  readOnlyRootFilesystem: true
+
+    # ------------------------------------------------------------------ #
+    # Rule 4: Drop all Linux capabilities
+    # ------------------------------------------------------------------ #
+    - name: drop-all-capabilities
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+            subjects:
+              - kind: ServiceAccount
+                name: autosoc
+                namespace: autosoc
+      validate:
+        message: "AutoSOC containers must drop ALL Linux capabilities."
+        pattern:
+          spec:
+            containers:
+              - securityContext:
+                  capabilities:
+                    drop:
+                      - ALL

@@ -1,0 +1,17 @@
+{
+  "data": {
+    "affected_items": [
+      {
+        "rule": {"id": "87202", "level": 15, "description": "Cryptominer process detected"},
+        "timestamp": "2024-01-15T10:25:12Z",
+        "data": {"process_name": "xmrig"}
+      },
+      {
+        "rule": {"id": "5501", "level": 10, "description": "Sudo command executed"},
+        "timestamp": "2024-01-15T10:20:00Z",
+        "data": {"command": "sudo nsenter"}
+      }
+    ],
+    "total_affected_items": 2
+  }
+}

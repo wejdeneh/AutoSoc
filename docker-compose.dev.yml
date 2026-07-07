@@ -1,0 +1,24 @@
+# Local development stack — mocks the external services AutoSOC talks to.
+# Run: docker compose -f docker-compose.dev.yml up
+version: "3.9"
+services:
+  # WireMock stands in for Hubble, Wazuh, Prometheus, TheHive, and Cilium.
+  wiremock:
+    image: wiremock/wiremock:3.9.1
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./tests/fixtures/wiremock:/home/wiremock
+    command: ["--verbose", "--global-response-templating"]
+
+  # Minimal Prometheus for integration testing the real client.
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/k8s/prometheus-dev.yml:/etc/prometheus/prometheus.yml
+
+networks:
+  default:
+    name: autosoc-dev

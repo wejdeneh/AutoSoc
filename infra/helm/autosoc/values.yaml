@@ -1,0 +1,39 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/your-org/autosoc
+  pullPolicy: IfNotPresent
+  tag: ""
+
+env:
+  AUTOSOC_DRY_RUN: "false"
+  AUTOSOC_AUDIT_LOG_PATH: /data/audit.jsonl
+  AUTOSOC_MAX_INVESTIGATION_ITERATIONS: "5"
+  AUTOSOC_APPROVAL_TOKEN_TTL_SECONDS: "600"
+
+secrets:
+  # Create a Kubernetes Secret named autosoc-secrets with these keys:
+  # AUTOSOC_ANTHROPIC_API_KEY, AUTOSOC_APPROVAL_TOKEN_SECRET,
+  # AUTOSOC_THEHIVE_API_KEY, AUTOSOC_WAZUH_PASSWORD
+  secretName: autosoc-secrets
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: ["ALL"]
+
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClass: ""

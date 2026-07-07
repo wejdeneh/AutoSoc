@@ -1,0 +1,13 @@
+{
+  "id": "hubble-2024-006",
+  "source": "hubble",
+  "timestamp": "2024-01-15T12:00:00Z",
+  "flow": {
+    "source": {"namespace": "monitoring", "pod_name": "prometheus-0"},
+    "destination": {"namespace": "production", "pod_name": "api-server-6f9b-zxq8p", "port": 8080, "path": "/metrics"},
+    "verdict": "FORWARDED",
+    "type": "L7",
+    "l7": {"type": "HTTP", "http": {"method": "GET", "code": 200}}
+  },
+  "summary": "Prometheus scrape of /metrics endpoint — expected monitoring traffic"
+}

@@ -1,0 +1,104 @@
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: autosoc-egress-restrict
+  namespace: autosoc
+  labels:
+    app: autosoc
+    policy-type: egress-restriction
+  annotations:
+    description: >
+      Restricts the autosoc pod's egress to only the required upstream
+      services: Hubble Relay, Wazuh Manager API, Prometheus, TheHive,
+      the Anthropic API, and the approval webhook. All other egress is
+      denied. Standard DNS on port 53 is allowed to the cluster DNS
+      resolver.
+spec:
+  endpointSelector:
+    matchLabels:
+      app: autosoc
+
+  # -------------------------------------------------------------------
+  # Ingress: deny all (autosoc only accepts calls from the approval
+  # webhook handler, which runs in the same pod via FastAPI localhost)
+  # -------------------------------------------------------------------
+  ingress: []
+
+  # -------------------------------------------------------------------
+  # Egress: allow only the enumerated upstreams
+  # -------------------------------------------------------------------
+  egress:
+    # ------------------------------------------------------------------
+    # 1. DNS — must be first so subsequent FQDN rules can resolve
+    # ------------------------------------------------------------------
+    - toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: "*"
+
+    # ------------------------------------------------------------------
+    # 2. Hubble Relay (eBPF flow telemetry)
+    # ------------------------------------------------------------------
+    - toEndpoints:
+        - matchLabels:
+            k8s:app: hubble-relay
+      toPorts:
+        - ports:
+            - port: "4245"
+              protocol: TCP
+
+    # ------------------------------------------------------------------
+    # 3. Wazuh Manager API (SIEM alert retrieval — read-only)
+    # ------------------------------------------------------------------
+    - toEndpoints:
+        - matchLabels:
+            k8s:app: wazuh-manager
+      toPorts:
+        - ports:
+            - port: "55000"
+              protocol: TCP
+
+    # ------------------------------------------------------------------
+    # 4. Prometheus (metrics queries for anomaly context)
+    # ------------------------------------------------------------------
+    - toEndpoints:
+        - matchLabels:
+            k8s:app: prometheus
+      toPorts:
+        - ports:
+            - port: "9090"
+              protocol: TCP
+
+    # ------------------------------------------------------------------
+    # 5. TheHive (case management — write-capable, approval-gated)
+    # ------------------------------------------------------------------
+    - toEndpoints:
+        - matchLabels:
+            k8s:app: thehive
+      toPorts:
+        - ports:
+            - port: "9000"
+              protocol: TCP
+
+    # ------------------------------------------------------------------
+    # 6. Anthropic API (LLM inference)
+    # ------------------------------------------------------------------
+    - toFQDNs:
+        - matchName: "api.anthropic.com"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+
+    # ------------------------------------------------------------------
+    # 7. Approval webhook (human-in-the-loop callback endpoint)
+    # ------------------------------------------------------------------
+    - toFQDNs:
+        - matchName: "your-webhook.example.com"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP

@@ -1,0 +1,15 @@
+{
+  "id": "hubble-2024-001",
+  "source": "hubble",
+  "timestamp": "2024-01-15T10:23:45Z",
+  "flow": {
+    "source": {"namespace": "frontend", "pod_name": "frontend-7d4b8c-xkp2q", "workload": "frontend"},
+    "destination": {"namespace": "database", "pod_name": "postgres-primary-0", "port": 5432},
+    "verdict": "DROPPED",
+    "policy_match": "ingress-deny-from-frontend",
+    "type": "L4",
+    "bytes": 84320
+  },
+  "node_name": "k8s-worker-01",
+  "summary": "Unusual lateral movement attempt detected: frontend pod attempted direct DB access across namespace boundary, violating network policy. High volume of connection attempts suggests automated scanning."
+}

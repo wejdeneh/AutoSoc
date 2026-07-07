@@ -1,0 +1,13 @@
+{
+  "data": {
+    "affected_items": [
+      {
+        "id": "wazuh-2024-002",
+        "rule": {"id": "87202", "level": 15, "description": "Cryptominer process detected"},
+        "agent": {"id": "001", "name": "k8s-worker-02"},
+        "data": {"process_name": "xmrig", "command_line": "xmrig --pool stratum+tcp://pool.minexmr.com:4444"}
+      }
+    ],
+    "total_affected_items": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "flows": [
+    {
+      "source": {"namespace": "frontend", "pod_name": "frontend-7d4b8c-xkp2q"},
+      "destination": {"namespace": "database", "port": 5432},
+      "verdict": "DROPPED",
+      "policy_match": "ingress-deny-from-frontend",
+      "count": 1247,
+      "first_seen": "2024-01-15T10:20:00Z",
+      "last_seen": "2024-01-15T10:23:45Z"
+    }
+  ],
+  "total": 1
+}

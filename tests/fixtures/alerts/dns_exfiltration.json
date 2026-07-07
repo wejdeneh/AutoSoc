@@ -1,0 +1,19 @@
+{
+  "id": "hubble-2024-003",
+  "source": "hubble",
+  "timestamp": "2024-01-15T11:01:00Z",
+  "flow": {
+    "source": {"namespace": "production", "pod_name": "api-server-6f9b-zxq8p"},
+    "destination": {"fqdn": "data.exfil-domain.xyz", "port": 53},
+    "verdict": "FORWARDED",
+    "type": "L7",
+    "l7": {"type": "DNS", "dns": {"query": "c2.exfil-domain.xyz", "rcode": "NOERROR"}}
+  },
+  "anomaly": {
+    "type": "dns_exfiltration",
+    "query_rate_per_minute": 847,
+    "baseline_rate_per_minute": 12,
+    "deviation_sigma": 9.4
+  },
+  "summary": "DNS tunnel exfiltration attempt: pod api-server generating 847 DNS queries/min (baseline 12) to external domain c2.exfil-domain.xyz"
+}

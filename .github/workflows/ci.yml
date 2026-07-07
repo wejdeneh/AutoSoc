@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "dev"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install ruff
+      - run: ruff check src/ tests/ evals/
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install poetry
+      - run: poetry install --no-root
+      - run: poetry run mypy src/
+
+  test:
+    runs-on: ubuntu-latest
+    env:
+      AUTOSOC_DRY_RUN: "true"
+      AUTOSOC_ANTHROPIC_API_KEY: "dry-run"
+      AUTOSOC_APPROVAL_TOKEN_SECRET: "ci-test-secret"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install poetry
+      - run: poetry install
+      - run: poetry run pytest tests/ -v --cov=autosoc --cov-report=term-missing
+
+  eval:
+    runs-on: ubuntu-latest
+    env:
+      AUTOSOC_DRY_RUN: "true"
+      AUTOSOC_ANTHROPIC_API_KEY: "dry-run"
+      AUTOSOC_APPROVAL_TOKEN_SECRET: "ci-test-secret"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install poetry
+      - run: poetry install
+      - run: poetry run python evals/agent_eval_suite.py

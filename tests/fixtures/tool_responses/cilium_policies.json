@@ -1,0 +1,28 @@
+{
+  "policies": [
+    {
+      "name": "ingress-deny-from-frontend",
+      "namespace": "database",
+      "spec": {
+        "endpointSelector": {"matchLabels": {"app": "postgres"}},
+        "ingress": [
+          {
+            "fromEndpoints": [{"matchLabels": {"io.kubernetes.pod.namespace": "production"}}]
+          }
+        ]
+      }
+    },
+    {
+      "name": "egress-allow-payment-apis-only",
+      "namespace": "production",
+      "spec": {
+        "endpointSelector": {"matchLabels": {"app": "payment-service"}},
+        "egress": [
+          {
+            "toFQDNs": [{"matchPattern": "*.stripe.com"}, {"matchPattern": "*.paypal.com"}]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "hubble-2024-008",
+  "source": "hubble",
+  "timestamp": "2024-01-15T12:10:00Z",
+  "flow": {
+    "source": {"namespace": "production", "pod_name": "payment-service-8d9f-k2lp4"},
+    "destination": {"ip": "185.220.101.47", "port": 9001, "country": "RU"},
+    "verdict": "DROPPED",
+    "type": "L4"
+  },
+  "anomaly": {
+    "type": "unexpected_egress",
+    "description": "Payment service pod attempting egress to unexpected external IP 185.220.101.47:9001 (classified as Tor exit node)",
+    "policy_violated": "egress-allow-payment-apis-only"
+  }
+}

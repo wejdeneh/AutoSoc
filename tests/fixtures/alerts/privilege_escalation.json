@@ -1,0 +1,15 @@
+{
+  "id": "wazuh-2024-004",
+  "source": "wazuh",
+  "timestamp": "2024-01-15T11:15:33Z",
+  "agent": {"id": "002", "name": "k8s-worker-03", "ip": "10.0.1.16"},
+  "rule": {"id": "5503", "level": 15, "description": "Privilege escalation via nsenter detected", "groups": ["privilege_escalation", "container_escape"]},
+  "data": {
+    "process_name": "nsenter",
+    "process_pid": "7823",
+    "command_line": "nsenter -t 1 -m -u -i -n -p -- /bin/bash",
+    "uid": "0",
+    "container_id": "b8e2f91c0d55",
+    "syscall": "execve"
+  }
+}
